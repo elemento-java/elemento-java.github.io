@@ -5,6 +5,9 @@ hero:
     name: Elemento
     text: Builder API for Web UIs
     tagline: A Java library that provides a fluent API for creating web UIs with GWT and J2CL
+    image:
+        src: /elemento.svg
+        alt: Elemento
     actions:
         - theme: brand
           text: Get Started
@@ -14,7 +17,7 @@ hero:
           link: /builder-api
         - theme: alt
           text: GitHub
-          link: https://github.com/hal/elemento
+          link: https://github.com/elemento-java/elemento
 
 features:
     - title: Fluent Builder API

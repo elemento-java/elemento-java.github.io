@@ -1,0 +1,73 @@
+name: Deploy Site
+
+# Builds the VitePress documentation and bundles the API documentation and samples
+# from the latest Elemento release (release assets apidocs.zip and samples.zip).
+# Triggered by pushes to main, manually, or by the Elemento release workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ELEMENTO_REPO: elemento-java/elemento
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: package.json
+          standalone: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Use latest Elemento version in code snippets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(gh release view --repo "$ELEMENTO_REPO" --json tagName --jq '.tagName | ltrimstr("v")')
+          if [[ -z "$VERSION" ]]; then
+            echo "::error::Unable to determine the latest Elemento release"
+            exit 1
+          fi
+          echo "Latest Elemento release: $VERSION"
+          sed -i -E "s#<version>[0-9]+\.[0-9]+\.[0-9]+[^<]*</version>#<version>${VERSION}</version>#g" *.md
+      - name: Build docs
+        run: pnpm docs:build
+      - name: Download API documentation and samples
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo "$ELEMENTO_REPO" --pattern apidocs.zip --pattern samples.zip --dir /tmp/assets
+          unzip -q /tmp/assets/apidocs.zip -d .vitepress/dist/apidocs
+          unzip -q /tmp/assets/samples.zip -d .vitepress/dist/samples
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

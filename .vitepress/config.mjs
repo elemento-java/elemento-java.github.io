@@ -1,10 +1,23 @@
 import { defineConfig } from "vitepress";
 
+// Redirect legacy URLs (elemento-java.github.io/elemento/*) to the root. Such paths only
+// reach this site through its 404 page, so the script is a no-op for regular pages.
+const legacyRedirect = `const legacy = /^\\/elemento(\\/|$)/;
+if (legacy.test(location.pathname)) {
+    location.replace(location.pathname.replace(legacy, "/") + location.search + location.hash);
+}`;
+
 export default defineConfig({
-    base: "/elemento/",
+    base: "/",
+    srcExclude: ["README.md"],
+    head: [
+        ["link", { rel: "icon", type: "image/svg+xml", href: "/elemento.svg" }],
+        ["script", {}, legacyRedirect],
+    ],
     title: "Elemento",
     description: "A Java library for building web UIs with GWT and J2CL",
     themeConfig: {
+        logo: "/elemento.svg",
         nav: [
             { text: "Home", link: "/" },
             { text: "Guide", link: "/get-started" },
@@ -13,10 +26,10 @@ export default defineConfig({
                 text: "Samples",
                 items: [
                     { text: "Overview", link: "/samples" },
-                    { text: "Todo (GWT)", link: "https://hal.github.io/elemento/samples/todo/gwt/" },
-                    { text: "Todo (J2CL)", link: "https://hal.github.io/elemento/samples/todo/j2cl/" },
-                    { text: "Flow", link: "https://hal.github.io/elemento/samples/flow/" },
-                    { text: "Router", link: "https://hal.github.io/elemento/samples/music/" },
+                    { text: "Todo (GWT)", link: "/samples/todo/gwt/" },
+                    { text: "Todo (J2CL)", link: "/samples/todo/j2cl/" },
+                    { text: "Flow", link: "/samples/flow/" },
+                    { text: "Router", link: "/samples/music/" },
                 ],
             },
         ],
@@ -42,6 +55,6 @@ export default defineConfig({
                 ],
             },
         ],
-        socialLinks: [{ icon: "github", link: "https://github.com/hal/elemento" }],
+        socialLinks: [{ icon: "github", link: "https://github.com/elemento-java/elemento" }],
     },
 });

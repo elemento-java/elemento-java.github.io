@@ -46,7 +46,7 @@ HTMLElement section = section().css("main")
 
 The class `Elements` provides convenient methods to create the most common elements. It uses a fluent API to create and append
 elements on the fly. Take a look at
-the [API documentation](https://hal.github.io/elemento/apidocs/org/jboss/elemento/Elements.html) for more details.
+the [API documentation](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html) for more details.
 
 ## References
 
@@ -66,21 +66,21 @@ final HTMLElement footer = footer()
 
 The builders in Elemento are of one of the following classes:
 
-- [`HTMLContainerBuilder<E extends HTMLElement>`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/HTMLContainerBuilder.html)
-- [`HTMLElementBuilder<E extends HTMLElement>`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/HTMLElementBuilder.html)
-- [`HTMLInputElementBuilder<E extends HTMLInputElement>`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/HTMLInputElementBuilder.html)
-- [`HTMLSelectElementBuilder<E extends HTMLSelectElement>`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/HTMLSelectElementBuilder.html)
-- [`HTMLTextAreaElementBuilder<E extends HTMLTextAreaElement>`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/HTMLTextAreaElementBuilder.html)
+- [`HTMLContainerBuilder<E extends HTMLElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLContainerBuilder.html)
+- [`HTMLElementBuilder<E extends HTMLElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLElementBuilder.html)
+- [`HTMLInputElementBuilder<E extends HTMLInputElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLInputElementBuilder.html)
+- [`HTMLSelectElementBuilder<E extends HTMLSelectElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLSelectElementBuilder.html)
+- [`HTMLTextAreaElementBuilder<E extends HTMLTextAreaElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLTextAreaElementBuilder.html)
 
 For [MathML](mathml.md) and [SVG](svg.md), the builders are
 
-- [`MathMLElementBuilder<E extends MathMLElement>`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/mathml/MathMLElementBuilder.html)
-- [`SVGElementBuilder<E extends SVGElement>`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/svg/SVGElementBuilder.html)
-- [`SVGContainerBuilder<E extends SVGElement>`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/svg/SVGContainerBuilder.html)
+- [`MathMLElementBuilder<E extends MathMLElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/mathml/MathMLElementBuilder.html)
+- [`SVGElementBuilder<E extends SVGElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/svg/SVGElementBuilder.html)
+- [`SVGContainerBuilder<E extends SVGElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/svg/SVGContainerBuilder.html)
 
 All builders encapsulate a given element and implement `TypedBuilder<T, B extends TypedBuilder<T, B>>` to make builders work
 with inheritance. Apart from that, all builders are kept very simple and don't define their own methods. For example, this is
-the definition of the [`HTMLContainerBuilder`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/HTMLContainerBuilder.html):
+the definition of the [`HTMLContainerBuilder`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLContainerBuilder.html):
 
 ```java
 package org.jboss.elemento;
@@ -127,10 +127,10 @@ manipulate the encapsulated element in a specific way.
 
 The interface names follow the pattern `[HTML|MathML|SVG]Element<Scope>Methods`. Some examples are
 
-- [`ElementAttributeMethods`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/ElementAttributeMethods.html)
-- [`HTMLElementDataMethods`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/HTMLElementDataMethods.html)
-- [`HTMLInputElementMethods`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/HTMLInputElementMethods.html)
-- [`SVGElementStyleMethods`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/SVGElementStyleMethods.html)
+- [`ElementAttributeMethods`](https://elemento-java.github.io/apidocs/org/jboss/elemento/ElementAttributeMethods.html)
+- [`HTMLElementDataMethods`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLElementDataMethods.html)
+- [`HTMLInputElementMethods`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLInputElementMethods.html)
+- [`SVGElementStyleMethods`](https://elemento-java.github.io/apidocs/org/jboss/elemento/SVGElementStyleMethods.html)
 
 If you only use Elemento to create a DOM tree quickly and easily, you won't most likely come into touch with these _method_
 interfaces. However, if you want to create your own builders, the interfaces come in very handy. You can have very fine-grained

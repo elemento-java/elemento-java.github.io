@@ -19,5 +19,5 @@ In your GWT module, inherit from `org.jboss.elemento.MathML`:
 ```
 
 Finally, use the static methods in [
-`org.jboss.elemento.mathml.MathML`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/mathml/MathML.html) to create
+`org.jboss.elemento.mathml.MathML`](https://elemento-java.github.io/apidocs/org/jboss/elemento/mathml/MathML.html) to create
 MathML elements.

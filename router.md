@@ -228,7 +228,7 @@ public class Application {
 }
 ```
 
-See the API documentation of [PlaceManager](https://hal.github.io/elemento/apidocs/org/jboss/elemento/router/PlaceManager.html)
+See the API documentation of [PlaceManager](https://elemento-java.github.io/apidocs/org/jboss/elemento/router/PlaceManager.html)
 for more details.
 
 ## Dependency

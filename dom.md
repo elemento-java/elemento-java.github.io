@@ -1,6 +1,6 @@
 # Manipulate the DOM Tree
 
-Elemento has static helpers methods in [`Elements`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/Elements.html)
+Elemento has static helpers methods in [`Elements`](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html)
 that help you to manipulate the DOM tree:
 
 - `Elements.lazyAppend(Element parent, Element child)`<br/>
@@ -34,4 +34,4 @@ that help you to manipulate the DOM tree:
 
 All methods are null-safe, check parent/child relationships, and are overloaded to accept an instance of `IsElement<Element>`
 instead of `Element`. See the API documentation of [
-`Elements`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/Elements.html) for more details.
+`Elements`](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html) for more details.

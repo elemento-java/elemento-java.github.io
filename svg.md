@@ -19,4 +19,4 @@ In your GWT module, inherit from `org.jboss.elemento.SVG`:
 ```
 
 Finally, use the static methods in [
-`org.jboss.elemento.svg.SVG`](https://hal.github.io/elemento/apidocs/org/jboss/elemento/svg/SVG.html) to create SVG elements.
+`org.jboss.elemento.svg.SVG`](https://elemento-java.github.io/apidocs/org/jboss/elemento/svg/SVG.html) to create SVG elements.

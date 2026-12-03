@@ -27,4 +27,4 @@ return `Iterator`, `Iterable` and `Stream`.
 
 All methods are null-safe, check parent/child relationships, and are overloaded to accept an instance of `IsElement<Element>`
 instead of `Element`. See the API documentation
-of [Elements](https://hal.github.io/elemento/apidocs/org/jboss/elemento/Elements.html) for more details.
+of [Elements](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html) for more details.
