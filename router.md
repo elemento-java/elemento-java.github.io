@@ -17,11 +17,11 @@ Elemento offers a very basic router. The router is minimally invasive and built 
   implement a single method: `Iterable<HTMLElement> elements(Place, Parameter, LoadedData)`.
 - `PlaceManager`\
   Main class of the router module. Performs the following tasks, among others:
-    - keeps track of registered places
-    - handles navigation events
-    - parses route parameters
-    - calls loader functions
-    - updates the DOM and browser history
+  - keeps track of registered places
+  - handles navigation events
+  - parses route parameters
+  - calls loader functions
+  - updates the DOM and browser history
 
 The place manager can be customized using builder-like methods and has a `start()` method to show the initial page.
 
