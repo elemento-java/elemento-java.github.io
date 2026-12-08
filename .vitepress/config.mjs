@@ -49,6 +49,7 @@ export default defineConfig({
                     { text: "Flow", link: "/flow" },
                     { text: "Logger", link: "/logger" },
                     { text: "Internationalization", link: "/intl" },
+                    { text: "Sanitize HTML", link: "/safehtml" },
                     { text: "SVG", link: "/svg" },
                     { text: "MathML", link: "/mathml" },
                     { text: "Samples", link: "/samples" },
