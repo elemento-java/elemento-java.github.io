@@ -42,6 +42,11 @@ import "@elemento-java/safehtml";
 The helper makes DOMPurify available as global `DOMPurify`, which is where Elemento expects it. If the global is missing,
 `Sanitizer.sanitize(...)` throws an `IllegalStateException` that tells you what to import.
 
+::: tip Using elemento-i18n?
+[`@elemento-java/i18n`](/i18n#setup) already depends on `@elemento-java/safehtml` and imports it. If your
+application imports `@elemento-java/i18n`, you only need `dompurify`, not this helper.
+:::
+
 ## Usage
 
 ```java
