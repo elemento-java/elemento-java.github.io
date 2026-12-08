@@ -30,6 +30,8 @@ export default defineConfig({
                     { text: "Todo (J2CL)", link: "/samples/todo/j2cl/" },
                     { text: "Flow", link: "/samples/flow/" },
                     { text: "Router", link: "/samples/music/" },
+                    { text: "I18n (GWT)", link: "/samples/i18n/gwt/" },
+                    { text: "I18n (J2CL)", link: "/samples/i18n/j2cl/" },
                 ],
             },
         ],
