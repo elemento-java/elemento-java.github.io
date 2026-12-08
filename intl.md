@@ -245,6 +245,20 @@ console.log(new Locale("zh").maximize().baseName);
 // Expected output: "zh-Hans-CN"
 ```
 
+`getTextInfo()` returns the text direction of a locale (`"ltr"` or `"rtl"`), and `getWeekInfo()` returns its week
+conventions. Days are numbered from 1 (Monday) to 7 (Sunday):
+
+```java
+import static elemental2.dom.DomGlobal.console;
+
+console.log(new Locale("ar").getTextInfo().direction);
+// Expected output: "rtl"
+
+WeekInfo weekInfo = new Locale("de-DE").getWeekInfo();
+console.log(weekInfo.firstDay, weekInfo.weekend);
+// Expected output: 1 [6, 7]
+```
+
 `Intl` has the static helpers `getCanonicalLocales()` and `supportedValuesOf()`:
 
 ```java
