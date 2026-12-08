@@ -147,6 +147,45 @@ console.log(rtf2.format(2, day));
 // Expected output: "pasado mañana"
 ```
 
+## Default Locale
+
+Every factory method comes in two flavors: with a locale (`numberFormat("de-CH")`) and without one
+(`numberFormat()`). The methods without a locale use the **default locale**, which `DefaultLocale` controls.
+
+The rules are:
+
+1. If no default locale is set, the methods without a locale pass no locale, and the **browser's default locale**
+   applies. This is the behavior you get if you never touch `DefaultLocale`.
+2. If a default locale is set, the methods without a locale use it.
+3. A locale passed explicitly always wins over the default locale.
+
+```java
+import static org.jboss.elemento.intl.NumberFormat.numberFormat;
+
+// Browser language is en-US, no default locale set
+numberFormat().format(1234.5);        // "1,234.5"
+
+DefaultLocale.set("de-CH");
+numberFormat().format(1234.5);        // "1'234.5"
+numberFormat("fr").format(1234.5);    // "1 234,5" (explicit locale wins)
+
+DefaultLocale.reset();
+numberFormat().format(1234.5);        // "1,234.5" (browser default again)
+```
+
+`DefaultLocale.set(...)` validates and canonicalizes the language tag (`"de-ch"` becomes `"de-CH"`). An invalid tag
+such as `"de_AT"` throws an `IllegalArgumentException` immediately and keeps the previous default locale, rather than
+breaking every later call to `format()`. `DefaultLocale.get()` returns the canonical tag, or an empty `Optional` if no
+default locale is set.
+
+The default locale only affects the factory methods of `elemento-intl`. Other locale-sensitive browser APIs, such as
+`Date.toLocaleString()`, are not affected.
+
+::: tip Using elemento-i18n?
+`elemento-i18n` sets the default locale when it loads translations, so that numbers and dates match the language of
+the UI. `elemento-intl` does not depend on `elemento-i18n` and works on its own.
+:::
+
 ## Dependency
 
 Add the following dependency to use `elemento-intl`:
