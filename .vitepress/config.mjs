@@ -8,57 +8,77 @@ if (legacy.test(location.pathname)) {
 }`;
 
 export default defineConfig({
-    base: "/",
-    srcExclude: ["README.md"],
-    head: [
-        ["link", { rel: "icon", type: "image/svg+xml", href: "/elemento.svg" }],
-        ["script", {}, legacyRedirect],
+  base: "/",
+  srcExclude: ["README.md"],
+  head: [
+    ["link", { rel: "icon", type: "image/svg+xml", href: "/elemento.svg" }],
+    ["script", {}, legacyRedirect],
+  ],
+  title: "Elemento",
+  description: "A Java library for building web UIs with GWT and J2CL",
+  themeConfig: {
+    logo: "/elemento.svg",
+    nav: [
+      { text: "Home", link: "/" },
+      { text: "Guide", link: "/get-started" },
+      { text: "API Docs", link: "/apidocs/" },
+      {
+        text: "Samples",
+        items: [
+          { text: "Overview", link: "/samples" },
+          { text: "Todo (GWT)", link: "/samples/todo/gwt/" , target: "_self" },
+          { text: "Todo (J2CL)", link: "/samples/todo/j2cl/" , target: "_self" },
+          { text: "Flow", link: "/samples/flow/" , target: "_self" },
+          { text: "Router", link: "/samples/music/" , target: "_self" },
+          { text: "I18n (GWT)", link: "/samples/i18n/gwt/" , target: "_self" },
+          { text: "I18n (J2CL)", link: "/samples/i18n/j2cl/" , target: "_self" },
+        ],
+      },
     ],
-    title: "Elemento",
-    description: "A Java library for building web UIs with GWT and J2CL",
-    themeConfig: {
-        logo: "/elemento.svg",
-        nav: [
-            { text: "Home", link: "/" },
-            { text: "Guide", link: "/get-started" },
-            { text: "API Docs", link: "/apidocs/" },
-            {
-                text: "Samples",
-                items: [
-                    { text: "Overview", link: "/samples" },
-                    { text: "Todo (GWT)", link: "/samples/todo/gwt/" },
-                    { text: "Todo (J2CL)", link: "/samples/todo/j2cl/" },
-                    { text: "Flow", link: "/samples/flow/" },
-                    { text: "Router", link: "/samples/music/" },
-                    { text: "I18n (GWT)", link: "/samples/i18n/gwt/" },
-                    { text: "I18n (J2CL)", link: "/samples/i18n/j2cl/" },
-                ],
-            },
+    sidebar: [
+      {
+        text: "Introduction",
+        items: [
+          { text: "Get Started", link: "/get-started" },
+          { text: "Samples", link: "/samples" },
         ],
-        sidebar: [
-            {
-                text: "Guide",
-                items: [
-                    { text: "Get Started", link: "/get-started" },
-                    { text: "Builder API", link: "/builder-api" },
-                    { text: "Event Handlers", link: "/event-handlers" },
-                    { text: "Typesafe CSS Selectors", link: "/selectors" },
-                    { text: "Custom Elements", link: "/custom-elements" },
-                    { text: "Attach and Detach Handlers", link: "/attach-detach" },
-                    { text: "Iterators / Iterables / Streams", link: "/iterators" },
-                    { text: "Manipulate the DOM Tree", link: "/dom" },
-                    { text: "Router", link: "/router" },
-                    { text: "Flow", link: "/flow" },
-                    { text: "Logger", link: "/logger" },
-                    { text: "Internationalization", link: "/intl" },
-                    { text: "Message Bundles", link: "/i18n" },
-                    { text: "Sanitize HTML", link: "/safehtml" },
-                    { text: "SVG", link: "/svg" },
-                    { text: "MathML", link: "/mathml" },
-                    { text: "Samples", link: "/samples" },
-                ],
-            },
+      },
+      {
+        text: "Core",
+        items: [
+          { text: "Builder API", link: "/builder-api" },
+          { text: "Event Handlers", link: "/event-handlers" },
+          { text: "Manipulate the DOM Tree", link: "/dom" },
+          { text: "Typesafe CSS Selectors", link: "/selectors" },
+          { text: "Iterators / Iterables / Streams", link: "/iterators" },
+          { text: "Custom Elements", link: "/custom-elements" },
+          { text: "Attach and Detach Handlers", link: "/attach-detach" },
         ],
-        socialLinks: [{ icon: "github", link: "https://github.com/elemento-java/elemento" }],
-    },
+      },
+      {
+        text: "Markup",
+        items: [
+          { text: "SVG", link: "/svg" },
+          { text: "MathML", link: "/mathml" },
+        ],
+      },
+      {
+        text: "Application",
+        items: [
+          { text: "Router", link: "/router" },
+          { text: "Flow", link: "/flow" },
+          { text: "Logger", link: "/logger" },
+        ],
+      },
+      {
+        text: "Internationalization",
+        items: [
+          { text: "Intl API", link: "/intl" },
+          { text: "Message Bundles", link: "/i18n" },
+          { text: "Sanitize HTML", link: "/safehtml" },
+        ],
+      },
+    ],
+    socialLinks: [{ icon: "github", link: "https://github.com/elemento-java/elemento" }],
+  },
 });

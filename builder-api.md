@@ -4,18 +4,18 @@ Creating a hierarchy of elements is often awkward and cumbersome when working wi
 
 ```html
 <section class="main">
-    <input class="toggle-all" type="checkbox" />
-    <label for="toggle-all">Mark all as complete</label>
-    <ul class="todo-list">
-        <li>
-            <div class="view">
-                <input class="toggle" type="checkbox" checked />
-                <label>Taste Elemento</label>
-                <button class="destroy"></button>
-            </div>
-            <input class="edit" />
-        </li>
-    </ul>
+  <input class="toggle-all" type="checkbox" />
+  <label for="toggle-all">Mark all as complete</label>
+  <ul class="todo-list">
+    <li>
+      <div class="view">
+        <input class="toggle" type="checkbox" checked />
+        <label>Taste Elemento</label>
+        <button class="destroy"></button>
+      </div>
+      <input class="edit" />
+    </li>
+  </ul>
 </section>
 ```
 

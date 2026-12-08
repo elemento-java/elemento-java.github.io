@@ -67,14 +67,14 @@ div().html(html);
 
 With this configuration:
 
-| Input                                         | Output                                       |
-|-----------------------------------------------|----------------------------------------------|
-| `<img src=x onerror=alert(1)><b>bold</b>`     | `<b>bold</b>`                                |
-| `<a href="javascript:alert(1)">js</a>`        | `<a>js</a>`                                  |
-| `<a href="mailto:a@b.c">mail</a>`             | `<a>mail</a>`                                |
-| `<b data-x="1" aria-label="y">attrs</b>`      | `<b>attrs</b>`                               |
-| `<a href="https://example.com">link</a>`      | `<a href="https://example.com">link</a>`     |
-| `<a href="/relative/path">link</a>`           | `<a href="/relative/path">link</a>`          |
+| Input                                     | Output                                   |
+| ----------------------------------------- | ---------------------------------------- |
+| `<img src=x onerror=alert(1)><b>bold</b>` | `<b>bold</b>`                            |
+| `<a href="javascript:alert(1)">js</a>`    | `<a>js</a>`                              |
+| `<a href="mailto:a@b.c">mail</a>`         | `<a>mail</a>`                            |
+| `<b data-x="1" aria-label="y">attrs</b>`  | `<b>attrs</b>`                           |
+| `<a href="https://example.com">link</a>`  | `<a href="https://example.com">link</a>` |
+| `<a href="/relative/path">link</a>`       | `<a href="/relative/path">link</a>`      |
 
 `Sanitizer.sanitize(html)` without a configuration uses the DOMPurify defaults, which remove scripts and event handlers
 but keep most formatting.
@@ -84,17 +84,17 @@ but keep most formatting.
 `SanitizerConfig` is immutable. Build it once and reuse it. Every option is optional; options you don't set keep the
 DOMPurify defaults.
 
-| Builder method                      | DOMPurify option          | Notes                                                    |
-|-------------------------------------|---------------------------|----------------------------------------------------------|
-| `allowedTags(String...)`            | `ALLOWED_TAGS`            | An empty list allows no tags at all                      |
-| `allowedAttributes(String...)`      | `ALLOWED_ATTR`            | An empty list allows no attributes at all                |
-| `forbiddenTags(String...)`          | `FORBID_TAGS`             | Wins over allowed tags                                   |
-| `forbiddenAttributes(String...)`    | `FORBID_ATTR`             | Wins over allowed attributes                             |
-| `allowDataAttributes(boolean)`      | `ALLOW_DATA_ATTR`         | DOMPurify allows `data-*` by default                     |
-| `allowAriaAttributes(boolean)`      | `ALLOW_ARIA_ATTR`         | DOMPurify allows `aria-*` by default                     |
-| `allowedUriRegexp(source[, flags])` | `ALLOWED_URI_REGEXP`      | JavaScript regexp syntax, tested against `href` and co.  |
-| `allowUnknownProtocols(boolean)`    | `ALLOW_UNKNOWN_PROTOCOLS` |                                                          |
-| `keepContent(boolean)`              | `KEEP_CONTENT`            | Keep the text of removed elements (default `true`)       |
+| Builder method                      | DOMPurify option          | Notes                                                   |
+| ----------------------------------- | ------------------------- | ------------------------------------------------------- |
+| `allowedTags(String...)`            | `ALLOWED_TAGS`            | An empty list allows no tags at all                     |
+| `allowedAttributes(String...)`      | `ALLOWED_ATTR`            | An empty list allows no attributes at all               |
+| `forbiddenTags(String...)`          | `FORBID_TAGS`             | Wins over allowed tags                                  |
+| `forbiddenAttributes(String...)`    | `FORBID_ATTR`             | Wins over allowed attributes                            |
+| `allowDataAttributes(boolean)`      | `ALLOW_DATA_ATTR`         | DOMPurify allows `data-*` by default                    |
+| `allowAriaAttributes(boolean)`      | `ALLOW_ARIA_ATTR`         | DOMPurify allows `aria-*` by default                    |
+| `allowedUriRegexp(source[, flags])` | `ALLOWED_URI_REGEXP`      | JavaScript regexp syntax, tested against `href` and co. |
+| `allowUnknownProtocols(boolean)`    | `ALLOW_UNKNOWN_PROTOCOLS` |                                                         |
+| `keepContent(boolean)`              | `KEEP_CONTENT`            | Keep the text of removed elements (default `true`)      |
 
 ::: warning DOMPurify defaults are permissive
 `data-*` and `aria-*` attributes, and `mailto:`, `tel:` and other URI schemes pass **even when you set allowed
