@@ -1,4 +1,4 @@
-# Internationalization
+# Intl API
 
 Elemento supports most of the classes from the [
 Intl](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) JavaScript API.
@@ -6,6 +6,38 @@ Intl](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_O
 In addition to the actual mappings, Elemento introduces enums, implements the builder pattern, and a fluent
 API to create the options in a type-safe manner. Here are some examples (most of them following the MDN
 examples):
+
+## Collation
+
+`Collator` compares strings in a locale-aware way. Use `compare()` directly, or `comparator()` to get a
+`Comparator<String>` for sorting lists and streams.
+
+```java
+import static elemental2.dom.DomGlobal.console;
+import static org.jboss.elemento.intl.Collator.collator;
+import static org.jboss.elemento.intl.CollatorOptions.collatorOptions;
+import static org.jboss.elemento.intl.Sensitivity.base;
+
+console.log(collator("de").compare("ä", "z"));
+// Expected output: a negative value (in German, "ä" sorts with "a")
+
+console.log(collator("sv").compare("ä", "z"));
+// Expected output: a positive value (in Swedish, "ä" sorts after "z")
+
+var names = new ArrayList<>(List.of("Zoe", "Ärger", "Anna"));
+names.sort(collator("de").comparator());
+// names: "Anna", "Ärger", "Zoe"
+
+// Compare base letters only: ignore accents and case
+var baseCollator = collator("de", collatorOptions().sensitivity(base));
+console.log(baseCollator.compare("a", "ä"));
+// Expected output: 0
+
+// Sort numbers in strings by their numeric value
+var files = new ArrayList<>(List.of("file10", "file2", "file1"));
+files.sort(collator("en", collatorOptions().numeric(true)).comparator());
+// files: "file1", "file2", "file10"
+```
 
 ## Date and Time Formatting
 
@@ -121,6 +153,47 @@ console.log(numberFormat("en-IN", numberFormatOptions()
 // Expected output: "1,23,000"
 ```
 
+## Plural Rules
+
+`PluralRules` tells you which plural form to use for a number. Many languages have more forms than the two used in
+English: Polish, for instance, uses `one`, `few`, `many`, and `other`. `select()` returns the category as a string,
+and `selectCategory()` returns it as a `PluralCategory` enum constant.
+
+```java
+import static elemental2.dom.DomGlobal.console;
+import static org.jboss.elemento.intl.PluralRules.pluralRules;
+import static org.jboss.elemento.intl.PluralRulesOptions.pluralRulesOptions;
+import static org.jboss.elemento.intl.PluralType.ordinal;
+
+var en = pluralRules("en-US");
+console.log(en.select(1));
+// Expected output: "one"
+console.log(en.select(2));
+// Expected output: "other"
+
+var pl = pluralRules("pl");
+console.log(pl.select(1));
+// Expected output: "one"
+console.log(pl.select(3));
+// Expected output: "few"
+console.log(pl.select(5));
+// Expected output: "many"
+
+// Ordinal numbers: 1st, 2nd, 3rd, 4th
+var ordinals = pluralRules("en-US", pluralRulesOptions().type(ordinal));
+console.log(ordinals.select(2));
+// Expected output: "two"
+console.log(ordinals.select(4));
+// Expected output: "other"
+```
+
+`selectRange()` and `selectRangeCategory()` return the category for a range of numbers, such as "1–3 items".
+
+::: tip Using elemento-i18n?
+You rarely need `PluralRules` together with message bundles: ICU messages handle plurals with `{count, plural, ...}`.
+Use `PluralRules` when you build texts outside message bundles.
+:::
+
 ## Relative Time Formatting
 
 ```java
@@ -128,7 +201,6 @@ import static elemental2.dom.DomGlobal.console;
 import static org.jboss.elemento.intl.Format.short_;
 import static org.jboss.elemento.intl.RelativeTimeFormat.relativeTimeFormat;
 import static org.jboss.elemento.intl.RelativeTimeFormatOptions.relativeTimeFormatOptions;
-import static org.jboss.elemento.intl.When.auto;
 import static org.jboss.elemento.intl.Unit.day;
 import static org.jboss.elemento.intl.Unit.quarter;
 import static org.jboss.elemento.intl.When.auto;
@@ -145,6 +217,45 @@ var rtf2 = relativeTimeFormat("es", relativeTimeFormatOptions().numeric(auto));
 
 console.log(rtf2.format(2, day));
 // Expected output: "pasado mañana"
+```
+
+## Locales
+
+`Locale` maps [Intl.Locale](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale).
+It parses and builds language tags and gives access to locale information such as calendars, collations, hour
+cycles, and time zones. All factory methods also accept a `Locale` instead of a string.
+
+```java
+import static elemental2.dom.DomGlobal.console;
+import static org.jboss.elemento.intl.Calendar.gregory;
+import static org.jboss.elemento.intl.LocaleOptions.localeOptions;
+
+var korean = new Locale("ko", localeOptions()
+        .script("Kore")
+        .region("KR")
+        .hourCycle(HourCycle.h23)
+        .calendar(gregory));
+var japanese = new Locale("ja-Jpan-JP-u-ca-japanese-hc-h12");
+
+console.log(korean.baseName, japanese.baseName);
+// Expected output: "ko-Kore-KR" "ja-Jpan-JP"
+
+// Add the most likely script and region
+console.log(new Locale("zh").maximize().baseName);
+// Expected output: "zh-Hans-CN"
+```
+
+`Intl` has the static helpers `getCanonicalLocales()` and `supportedValuesOf()`:
+
+```java
+import static elemental2.dom.DomGlobal.console;
+import static org.jboss.elemento.intl.Category.currency;
+
+console.log(Intl.getCanonicalLocales("EN-us"));
+// Expected output: ["en-US"]
+
+console.log(Intl.supportedValuesOf(currency));
+// Expected output: ["AED", "AFN", "ALL", ...]
 ```
 
 ## Default Locale
