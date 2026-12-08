@@ -65,17 +65,17 @@ export default defineConfig({
       {
         text: "Application",
         items: [
-          { text: "Router", link: "/router" },
-          { text: "Flow", link: "/flow" },
           { text: "Logger", link: "/logger" },
+          { text: "Flow", link: "/flow" },
+          { text: "Router", link: "/router" },
         ],
       },
       {
         text: "Internationalization",
         items: [
           { text: "Intl API", link: "/intl" },
-          { text: "Message Bundles", link: "/i18n" },
           { text: "Sanitize HTML", link: "/safehtml" },
+          { text: "Message Bundles", link: "/i18n" },
         ],
       },
     ],
