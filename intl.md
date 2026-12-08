@@ -1,11 +1,10 @@
 # Intl API
 
-Elemento supports most of the classes from the [
-Intl](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) JavaScript API.
+Elemento supports most of the classes from the
+[Intl](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) JavaScript API.
 
-In addition to the actual mappings, Elemento introduces enums, implements the builder pattern, and a fluent
-API to create the options in a type-safe manner. Here are some examples (most of them following the MDN
-examples):
+In addition to the plain mappings, Elemento provides enums and a fluent builder API to create the options in a type-safe
+way. Here are some examples, most of them based on the MDN examples:
 
 ## Collation
 
@@ -49,8 +48,8 @@ import static org.jboss.elemento.intl.Format.full;
 
 var date = new JsDate(2020, 11, 20, 3, 23, 16, 738);
 
-// Specify default date formatting for language (locale)
-console.log(dateTimeFormat("en-US").format(new JsDate()));
+// Use the default date format of the locale
+console.log(dateTimeFormat("en-US").format(date));
 // Expected output: "12/20/2020"
 
 // Specify a date and time format using "style" options (i.e. full, long, medium, short)
@@ -316,7 +315,6 @@ the UI. `elemento-intl` does not depend on `elemento-i18n` and works on its own.
 Add the following dependency to use `elemento-intl`:
 
 ```xml
-
 <dependency>
     <groupId>org.jboss.elemento</groupId>
     <artifactId>elemento-intl</artifactId>
@@ -327,7 +325,6 @@ Add the following dependency to use `elemento-intl`:
 In your GWT module, inherit from `org.jboss.elemento.Intl`:
 
 ```xml
-
 <module>
     <inherits name="org.jboss.elemento.Intl"/>
 </module>

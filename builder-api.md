@@ -1,6 +1,6 @@
 # Builder API
 
-Creating a hierarchy of elements is often awkward and cumbersome when working with Elemental. Even simple structures like
+Creating a hierarchy of elements is often awkward and cumbersome when working with Elemental2. Even simple structures like
 
 ```html
 <section class="main">
@@ -19,8 +19,8 @@ Creating a hierarchy of elements is often awkward and cumbersome when working wi
 </section>
 ```
 
-lead to a vast amount of `Document.createElement()` and chained `Node.appendChild()` calls. With Elemento, creating the above
-structure is as easy as
+lead to a large number of `Document.createElement()` and chained `Node.appendChild()` calls. With Elemento, creating the
+above structure is as easy as this:
 
 ```java
 import static org.jboss.elemento.Elements.*;
@@ -45,13 +45,12 @@ HTMLElement section = section().css("main")
 ```
 
 The class `Elements` provides convenient methods to create the most common elements. It uses a fluent API to create and append
-elements on the fly. Take a look at
-the [API documentation](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html) for more details.
+elements on the fly. Take a look at the [API documentation](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html) for more details.
 
 ## References
 
-When creating large hierarchies of elements, you often need to assign an element somewhere in the tree. Use an inline assignment
-together with `element()` to create and assign the element in one go:
+When creating large hierarchies of elements, you often need a reference to an element somewhere in the tree. Use an inline
+assignment together with `element()` to create and assign the element in one go:
 
 ```java
 import static org.jboss.elemento.Elements.*;
@@ -64,7 +63,7 @@ final HTMLElement footer = footer()
 
 ## Classes and Interfaces
 
-The builders in Elemento are of one of the following classes:
+Elemento provides the following builder classes for HTML elements:
 
 - [`HTMLContainerBuilder<E extends HTMLElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLContainerBuilder.html)
 - [`HTMLElementBuilder<E extends HTMLElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLElementBuilder.html)
@@ -72,7 +71,7 @@ The builders in Elemento are of one of the following classes:
 - [`HTMLSelectElementBuilder<E extends HTMLSelectElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLSelectElementBuilder.html)
 - [`HTMLTextAreaElementBuilder<E extends HTMLTextAreaElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLTextAreaElementBuilder.html)
 
-For [MathML](mathml.md) and [SVG](svg.md), the builders are
+For [MathML](mathml.md) and [SVG](svg.md), the builders are:
 
 - [`MathMLElementBuilder<E extends MathMLElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/mathml/MathMLElementBuilder.html)
 - [`SVGElementBuilder<E extends SVGElement>`](https://elemento-java.github.io/apidocs/org/jboss/elemento/svg/SVGElementBuilder.html)
@@ -85,7 +84,8 @@ the definition of the [`HTMLContainerBuilder`](https://elemento-java.github.io/a
 ```java
 package org.jboss.elemento;
 
-import elemental2.dom.HTMLSelectElement;
+import elemental2.dom.HTMLElement;
+
 import static java.util.Objects.requireNonNull;
 
 /** Builder for container-like HTML elements. */
@@ -125,16 +125,16 @@ public class HTMLContainerBuilder<E extends HTMLElement> implements
 The builders get their features solely by implementing specific interfaces. These interfaces contain default methods to
 manipulate the encapsulated element in a specific way.
 
-The interface names follow the pattern `[HTML|MathML|SVG]Element<Scope>Methods`. Some examples are
+The interface names follow the pattern `[HTML|MathML|SVG]Element<Scope>Methods`. Some examples are:
 
 - [`ElementAttributeMethods`](https://elemento-java.github.io/apidocs/org/jboss/elemento/ElementAttributeMethods.html)
 - [`HTMLElementDataMethods`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLElementDataMethods.html)
 - [`HTMLInputElementMethods`](https://elemento-java.github.io/apidocs/org/jboss/elemento/HTMLInputElementMethods.html)
-- [`SVGElementStyleMethods`](https://elemento-java.github.io/apidocs/org/jboss/elemento/SVGElementStyleMethods.html)
+- [`SVGElementStyleMethods`](https://elemento-java.github.io/apidocs/org/jboss/elemento/svg/SVGElementStyleMethods.html)
 
-If you only use Elemento to create a DOM tree quickly and easily, you won't most likely come into touch with these _method_
-interfaces. However, if you want to create your own builders, the interfaces come in very handy. You can have very fine-grained
-control over which methods your builder should provide. And since these methods are defined as default methods in interfaces,
+If you only use Elemento to create a DOM tree quickly and easily, you most likely won't come into contact with these _method_
+interfaces. However, if you want to create your own builders, the interfaces come in very handy. They give you fine-grained
+control over which methods your builder provides. And since these methods are defined as default methods in interfaces,
 you are free to mix and match the interfaces across different builders without worrying about multiple inheritance.
 
 The components in [PatternFly Java](https://patternfly-java.github.io/api-design) are a good example of this. They build upon

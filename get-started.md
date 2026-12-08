@@ -1,7 +1,7 @@
 # Get started
 
 Elemento is available in [Maven Central](https://search.maven.org/search?q=g:org.jboss.elemento%20AND%20a:elemento-core). The
-easiest way is to import its BOM
+easiest way to use it is to import the BOM:
 
 ```xml
 <dependencyManagement>
@@ -17,7 +17,7 @@ easiest way is to import its BOM
 </dependencyManagement>
 ```
 
-and add a dependency to either
+Then add the dependency that matches your stack. For GWT, use
 
 ```xml
 <dependency>
@@ -27,7 +27,7 @@ and add a dependency to either
 </dependency>
 ```
 
-or
+For J2CL, use
 
 ```xml
 <dependency>
@@ -36,7 +36,7 @@ or
 </dependency>
 ```
 
-depending on your stack. If you're using GWT, inherit from `org.jboss.elemento.Core`:
+If you're using GWT, inherit from `org.jboss.elemento.Core`:
 
 ```xml
 <module>

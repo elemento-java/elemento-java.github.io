@@ -49,7 +49,7 @@ export default defineConfig({
           { text: "Builder API", link: "/builder-api" },
           { text: "Event Handlers", link: "/event-handlers" },
           { text: "Manipulate the DOM Tree", link: "/dom" },
-          { text: "Typesafe CSS Selectors", link: "/selectors" },
+          { text: "Type-safe CSS Selectors", link: "/selectors" },
           { text: "Iterators / Iterables / Streams", link: "/iterators" },
           { text: "Custom Elements", link: "/custom-elements" },
           { text: "Attach and Detach Handlers", link: "/attach-detach" },

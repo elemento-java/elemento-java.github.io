@@ -1,11 +1,10 @@
 # Flow
 
-The class [`Flow`](https://elemento-java.github.io/apidocs/org/jboss/elemento/flow/Flow.html) provides methods for executing a
-list of asynchronous tasks in parallel or sequentially or to execute a single task repeatedly as long as certain conditions are
-met.
+The class [`Flow`](https://elemento-java.github.io/apidocs/org/jboss/elemento/flow/Flow.html) provides methods to execute a
+list of asynchronous tasks in parallel or in sequence, or to execute a single task repeatedly as long as a condition is met.
 
-See the API documentation of [
-`org.jboss.elemento.flow`](https://elemento-java.github.io/apidocs/org/jboss/elemento/flow/package-summary.html) for more
+See the API documentation of
+[`org.jboss.elemento.flow`](https://elemento-java.github.io/apidocs/org/jboss/elemento/flow/package-summary.html) for more
 details.
 
 ## Parallel
@@ -16,7 +15,7 @@ Task<FlowContext> currentTime = context -> fetch("https://worldtimeapi.org/api/t
         .then(Response::json)
         .then(json -> Promise.resolve(Js.<JsPropertyMap<String>>cast(json).get("datetime").substring(11, 23)))
         .then(context::resolve);
-double ms = 500 + new Random().nextInt(2000);
+double ms = 500 + new Random().nextInt(2_000);
 Task<FlowContext> delay = context -> new Promise<>((res, __) -> setTimeout(___ -> res.onInvoke(context), ms));
 
 // execute the two tasks in parallel
@@ -36,7 +35,7 @@ double ms = 500 + new Random().nextInt(2_000);
 Task<FlowContext> delay = context -> new Promise<>((res, __) -> setTimeout(___ -> res.onInvoke(context), ms));
 
 // execute the two tasks in sequence and cancel after 1_000 ms
-Flow.parallel(new FlowContext(), List.of(currentTime, delay))
+Flow.sequential(new FlowContext(), List.of(currentTime, delay))
         .timeout(1_000)
         .subscribe(context -> console.log("Current time: " + context.pop("n/a")));
 ```
@@ -50,7 +49,7 @@ Task<FlowContext> currentTime = context -> fetch("https://worldtimeapi.org/api/t
         .then(context::resolve);
 
 // fetch the current time until the milliseconds end with "0" and cancel after 5 iterations
-Flow.repeat(new FlowContext(),currentTime)
+Flow.repeat(new FlowContext(), currentTime)
         .while_(context -> !context.pop("").endsWith("0"))
         .iterations(5)
         .subscribe(context -> console.log("Current time: " + context.pop("n/a")));

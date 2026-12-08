@@ -1,7 +1,7 @@
 # Manipulate the DOM Tree
 
-Elemento has static helpers methods in [`Elements`](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html)
-that help you to manipulate the DOM tree:
+Elemento has static helper methods in [`Elements`](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html)
+to manipulate the DOM tree:
 
 - `Elements.lazyAppend(Element parent, Element child)`<br/>
   Appends `child` to `parent`. If `parent` already contains `child`, this method does nothing.
@@ -16,7 +16,7 @@ that help you to manipulate the DOM tree:
 - `Elements.insertBefore(Element newElement, Element before)`<br/>
   Inserts `newElement` into `before`'s parent before `before`.
 
-- `Elements.lazyInsertBefore(Element new Element, Element before)`<br/>
+- `Elements.lazyInsertBefore(Element newElement, Element before)`<br/>
   Inserts `newElement` into `before`'s parent before `before`. If `before`'s parent already contains `newElement`, this method
   does nothing.
 
@@ -24,7 +24,7 @@ that help you to manipulate the DOM tree:
   Inserts `newElement` as the first element into `parent`.
 
 - `Elements.removeChildrenFrom(Element element)`<br/>
-  Removes all child elements from `element`
+  Removes all child elements from `element`.
 
 - `Elements.failSafeRemove(Node parent, Element child)`<br/>
   Removes `child` from `parent`.
@@ -33,5 +33,5 @@ that help you to manipulate the DOM tree:
   Removes `element` from its parent.
 
 All methods are null-safe, check parent/child relationships, and are overloaded to accept an instance of `IsElement<Element>`
-instead of `Element`. See the API documentation of [
-`Elements`](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html) for more details.
+instead of `Element`. See the API documentation of
+[`Elements`](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html) for more details.

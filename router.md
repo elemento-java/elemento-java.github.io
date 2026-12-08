@@ -1,6 +1,6 @@
 # Router
 
-Elemento offers a very basic router. The router is minimally invasive and built around a few simple concepts:
+Elemento offers a simple, minimally invasive router built around a few concepts:
 
 - `Place`\
   Data class that represents a place in an application. A place is identified by a route and can have an optional title and a
@@ -27,14 +27,13 @@ The place manager can be customized using builder-like methods and has a `start(
 
 ## Annotations
 
-Creating a `Place` instance can be time-consuming (especially in large applications). This can be automated by using
-annotations, where an annotation processor takes over the tedious work of creating the `Place` instances. You can use the
-following annotations for this purpose:
+Creating `Place` instances by hand can be tedious, especially in large applications. Annotations automate this: an annotation
+processor generates the `Place` instances for you. You can use the following annotations:
 
 - `@Route`\
   Annotation to mark a `Page` implementation as a place. The annotation requires a route and can have an optional title, root
-  selector, and reference to a named loader. If the annotated page has **exactly one** public, static method that returns
-  `LoadData<?>` and accepts no parameters, this is used as a loader for the place. If a loader is specified using the `loader`
+  selector, and reference to a named loader. If the annotated page has **exactly one** public static method that returns
+  `LoadData<?>` and accepts no parameters, it is used as the loader for the place. If a loader is specified using the `loader`
   attribute, there has to be a matching class or static method annotated with `@Loader`.
 - `@Loader`\
   Annotation to mark a class or public static method as a named loader. If used on a class, the class has to implement
@@ -196,7 +195,7 @@ public class HomePage implements Page {
                 h(1, "Welcome").element(),
                 p()
                         .add("What time is it in ")
-                        .add(a("/time/Europe/Berlin").textNode("Berlin"))
+                        .add(a("/time/Europe/Berlin").text("Berlin"))
                         .add("?")
                         .element());
     }
@@ -228,7 +227,7 @@ public class Application {
 }
 ```
 
-See the API documentation of [PlaceManager](https://elemento-java.github.io/apidocs/org/jboss/elemento/router/PlaceManager.html)
+See the API documentation of [`PlaceManager`](https://elemento-java.github.io/apidocs/org/jboss/elemento/router/PlaceManager.html)
 for more details.
 
 ## Dependency

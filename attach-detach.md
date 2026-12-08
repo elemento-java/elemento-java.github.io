@@ -1,9 +1,11 @@
 # Attach and detach handlers
 
-Implement `Attachable` to get notified when an element is attached to and detached from the DOM tree. The attachable interface
-provides a static method to register the callbacks easily `attach(MutationRecord)` and `detach(MutationRecord)`:
+Implement `Attachable` to get notified when an element is attached to or detached from the DOM tree. Use the static method
+`Attachable.register(HTMLElement, Attachable)` to register the callbacks `attach(MutationRecord)` and
+`detach(MutationRecord)`:
 
 ```java
+import elemental2.dom.HTMLElement;
 import elemental2.dom.MutationRecord;
 import org.jboss.elemento.Attachable;
 import org.jboss.elemento.IsElement;
@@ -38,20 +40,21 @@ class TodoItemElement implements IsElement<HTMLElement>, Attachable {
 ```
 
 Elemento uses the [`MutationObserver`](https://developer.mozilla.org/docs/Web/API/MutationObserver) API to detect changes in the
-DOM tree and passes an [`MutationRecord`](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord) instance to the
+DOM tree and passes a [`MutationRecord`](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord) instance to the
 `attach(MutationRecord)` and `detach(MutationRecord)` methods. This instance contains additional information about the DOM
 manipulation.
 
 ::: danger
 The `attach(MutationRecord)` and `detach(MutationRecord)` methods are only called **once** after the attachable implementation
-has been registered with `Attachable.register(HTMLElement, Attachable)`. If you hold a reference to the element, and the element
-is attached to the DOM again, the callbacks are not called again unless the element has been registered again. This is done for
-reasons of optimisation and performance.
+has been registered with `Attachable.register(HTMLElement, Attachable)`. If you keep a reference to the element and attach it
+to the DOM again, the callbacks are not called again unless you register the element again. This is done for performance
+reasons.
 :::
 
 ::: tip
-If you want to be notified every time your custom element is attached to the DOM, it is recommended to add the call to
-`Attachable.register(HTMLElement, Attachable)` in the constructor, like in the example above, and recreate the custom element.
+If you want to be notified every time your custom element is attached to the DOM, call
+`Attachable.register(HTMLElement, Attachable)` in the constructor, as in the example above, and create a new instance of the
+custom element each time.
 :::
 
 ## Performance
@@ -60,11 +63,11 @@ Elemento uses a **single global `MutationObserver`** on `document.body`, configu
 
 ### One-shot semantics
 
-Each registration fires its callback **exactly once** and is immediately removed from the internal observer list. The UID attribute is cleaned from the element at the same time. This prevents the observer lists from growing unboundedly — after the initial page render, the lists are typically empty.
+Each registration fires its callback **exactly once** and is immediately removed from the internal observer list. The UID attribute is cleaned from the element at the same time. This prevents the observer lists from growing without bound — after the initial page render, the lists are typically empty.
 
 ### Mutation handling
 
-On each DOM mutation, the observer iterates the pending registration list and checks whether each registered element is among the added or removed nodes. For direct children this is a list lookup. For deeper nesting, it falls back to `querySelector` on the added subtree root. The cost is proportional to the number of _pending_ (not yet attached) registrations, not the total number of elements on the page.
+On each DOM mutation, the observer iterates over the pending registrations and checks whether each registered element is among the added or removed nodes. For direct children this is a list lookup. For deeper nesting, it falls back to `querySelector` on the added subtree root. The cost is proportional to the number of _pending_ (not yet attached) registrations, not the total number of elements on the page.
 
 ### Component trees
 

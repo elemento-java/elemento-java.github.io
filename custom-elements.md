@@ -1,18 +1,21 @@
 # Custom Elements
 
-Elemento makes it easy to create custom elements. As for Elemento, custom elements are a composite of HTML elements and / or
-other custom elements. They're ordinary classes that can hold state or register event handlers. The only requirement is to
+Elemento makes it easy to create custom elements. In Elemento, custom elements are composites of HTML elements and/or other
+custom elements. They're ordinary classes that can hold state or register event handlers. The only requirement is to
 implement `IsElement<E extends Element>` and return a root element:
 
 ```java
 import static org.jboss.elemento.Elements.*;
+import static org.jboss.elemento.InputType.checkbox;
+import static org.jboss.elemento.InputType.text;
 
 class TodoItemElement implements IsElement<HTMLElement> {
 
     private final HTMLElement root;
     private final HTMLInputElement toggle;
     private final HTMLElement label;
-    private final HTMLInputElement summary;
+    private final HTMLButtonElement destroy;
+    private final HTMLInputElement edit;
 
     TodoItemElement(TodoItem item) {
         this.root = li().data("item", item.id)
@@ -22,7 +25,7 @@ class TodoItemElement implements IsElement<HTMLElement> {
                                 .element())
                         .add(label = label().text(item.text).element())
                         .add(destroy = button().css("destroy").element()))
-                .add(summary = input(text).css("edit").element())
+                .add(edit = input(text).css("edit").element())
                 .element();
         this.root.classList.toggle("completed", item.completed);
     }
@@ -36,15 +39,16 @@ class TodoItemElement implements IsElement<HTMLElement> {
 }
 ```
 
-The builder API has support for `IsElement<E>` which makes it easy to use custom elements when building the element hierarchy:
+The builder API supports `IsElement<E>`, which makes it easy to use custom elements when building the element hierarchy:
 
 ```java
+import static java.util.stream.Collectors.toList;
 import static org.jboss.elemento.Elements.ul;
 
 TodoItemRepository repository = ...;
-TodoItemElement[] itemElements = repository.items().stream()
+List<TodoItemElement> itemElements = repository.items().stream()
         .map(TodoItemElement::new)
-        .toArray();
+        .collect(toList());
 
 ul().addAll(itemElements).element();
 ```

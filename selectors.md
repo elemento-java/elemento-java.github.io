@@ -1,13 +1,13 @@
-# Typesafe CSS Selectors
+# Type-safe CSS Selectors
 
-Elemento provides a typesafe selector API. It can be used to express simple CSS selector like `.class` or `#id` up to complex
-selectors like
+Elemento provides a type-safe selector API. You can use it to express simple CSS selectors such as `.class` or `#id` as well
+as complex selectors like
 
 ```css
 #main [data-list-item|=foo] a[href^="http://"] > .fas.fa-check, .external[hidden]
 ```
 
-This selector can be created with
+You can create this selector with
 
 ```java
 import org.jboss.elemento.By;
@@ -24,7 +24,7 @@ By selector = By.group(
 );
 ```
 
-The selector can be used to find single or all HTML elements:
+Use selectors to find a single element or all matching elements:
 
 ```java
 import org.jboss.elemento.By;

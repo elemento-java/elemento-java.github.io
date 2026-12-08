@@ -1,7 +1,7 @@
 # Iterators / Iterables / Streams
 
-Elemento provides several methods to iterate over node lists, child elements, or elements returned by a selector. Some methods
-return `Iterator`, `Iterable` and `Stream`.
+Elemento provides several methods to iterate over node lists, child elements, or elements returned by a selector. Depending on
+the method, you get an `Iterator`, an `Iterable`, or a `Stream`.
 
 ## Methods returning `java.util.Iterator`
 
@@ -15,16 +15,16 @@ return `Iterator`, `Iterable` and `Stream`.
 
 - `Elements.elements(JsArrayLike<E> nodes)`\
   Returns an iterable for the nodes in the given array-like.
-- `Elements.children(elemental2.dom.Node parent)`\
+- `Elements.children(Node parent)`\
   Returns an iterable for the child nodes of `parent`.
 
 ## Methods returning `java.util.stream.Stream`
 
 - `Elements.stream(JsArrayLike<E> nodes)`\
   Returns a stream for the nodes in the given array-like.
-- `Elements.stream(elemental2.dom.Node parent)`\
+- `Elements.stream(Node parent)`\
   Returns a stream for the child nodes of `parent`.
 
 All methods are null-safe, check parent/child relationships, and are overloaded to accept an instance of `IsElement<Element>`
 instead of `Element`. See the API documentation
-of [Elements](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html) for more details.
+of [`Elements`](https://elemento-java.github.io/apidocs/org/jboss/elemento/Elements.html) for more details.

@@ -92,7 +92,7 @@ DOMPurify defaults.
 | `forbiddenAttributes(String...)`    | `FORBID_ATTR`             | Wins over allowed attributes                            |
 | `allowDataAttributes(boolean)`      | `ALLOW_DATA_ATTR`         | DOMPurify allows `data-*` by default                    |
 | `allowAriaAttributes(boolean)`      | `ALLOW_ARIA_ATTR`         | DOMPurify allows `aria-*` by default                    |
-| `allowedUriRegexp(source[, flags])` | `ALLOWED_URI_REGEXP`      | JavaScript regexp syntax, tested against `href` and co. |
+| `allowedUriRegexp(source[, flags])` | `ALLOWED_URI_REGEXP`      | JavaScript regexp syntax, tested against URI attributes |
 | `allowUnknownProtocols(boolean)`    | `ALLOW_UNKNOWN_PROTOCOLS` |                                                         |
 | `keepContent(boolean)`              | `KEEP_CONTENT`            | Keep the text of removed elements (default `true`)      |
 
