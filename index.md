@@ -22,10 +22,14 @@ hero:
 features:
   - title: Fluent Builder API
     details: Create complex DOM structures with a readable, type-safe builder API. No more verbose createElement and appendChild chains.
+    link: /builder-api
   - title: Client-Side Router
     details: Lightweight routing with annotated pages, route parameters, async data loading, and nested places.
+    link: /router
   - title: Async Flow Control
     details: Promise-based composition for parallel, sequential, and repeated async tasks.
-  - title: SVG & MathML
-    details: First-class builders for SVG and MathML elements, following the same fluent patterns as HTML.
+    link: /flow
+  - title: Intl & i18n
+    details: Type-safe builders for the JavaScript Intl API, plus typed ICU message bundles with English compiled in and translations loaded at runtime.
+    link: /intl
 ---
