@@ -6,7 +6,7 @@
     "docs:preview": "vitepress preview"
   },
   "devDependencies": {
-    "vite-plus": "catalog:",
+    "vite-plus": "1.10.0",
     "vitepress": "^2.0.0-alpha.21"
   },
   "packageManager": "pnpm@12.28.0"
